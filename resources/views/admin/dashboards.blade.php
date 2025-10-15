@@ -311,62 +311,67 @@
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
         <script>
-            // Chart.js code (unchanged)
-            const ctx = document.getElementById('newsChart').getContext('2d');
-            const newsChart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: ['Newspaper', 'Social Media', 'Television', 'Radio', 'Website'],
-                    datasets: [{
-                        label: 'News Count',
-                        data: [
-                        {{ $newspaperNewsCount ?? 0 }},
-                        {{ $socialMediaNewsCount ?? 0 }},
-                        {{ $tvChannelNewsCount ?? 0 }},
-                        {{ $radioChannelNewsCount ?? 0 }},
-                            {{ $websiteNewsCount ?? 0 }}
-                        ],
-                        backgroundColor: [
-                            '#4a69bd',
-                            '#60a3bc',
-                            '#3b3b98',
-                            '#58b19f',
-                            '#079992'
-                        ],
-                        borderRadius: 10,
-                        barThickness: 40
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                stepSize: 1
+            // Wait for the DOM to be fully loaded
+            document.addEventListener('DOMContentLoaded', function() {
+                // Chart.js code
+                const ctx = document.getElementById('newsChart');
+                if (ctx) {
+                    const newsChart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Newspaper', 'Social Media', 'Television', 'Radio', 'Website'],
+                            datasets: [{
+                                label: 'News Count',
+                                data: [
+                                    {{ $newspaperNewsCount ?? 0 }},
+                                    {{ $socialMediaNewsCount ?? 0 }},
+                                    {{ $tvChannelNewsCount ?? 0 }},
+                                    {{ $radioChannelNewsCount ?? 0 }},
+                                    {{ $websiteNewsCount ?? 0 }}
+                                ],
+                                backgroundColor: [
+                                    '#4a69bd',
+                                    '#60a3bc',
+                                    '#3b3b98',
+                                    '#58b19f',
+                                    '#079992'
+                                ],
+                                borderRadius: 10,
+                                barThickness: 40
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        stepSize: 1
+                                    },
+                                    grid: {
+                                        color: '#eee'
+                                    }
+                                },
+                                x: {
+                                    grid: {
+                                        display: false
+                                    }
+                                }
                             },
-                            grid: {
-                                color: '#eee'
-                            }
-                        },
-                        x: {
-                            grid: {
-                                display: false
+                            plugins: {
+                                legend: {
+                                    display: false
+                                },
+                                tooltip: {
+                                    backgroundColor: '#2c3e50',
+                                    titleColor: '#fff',
+                                    bodyColor: '#fff'
+                                }
                             }
                         }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            backgroundColor: '#2c3e50',
-                            titleColor: '#fff',
-                            bodyColor: '#fff'
-                        }
-                    }
+                    });
                 }
-            });
 
             // Calendar Code
             const monthYear = document.getElementById('monthYear');

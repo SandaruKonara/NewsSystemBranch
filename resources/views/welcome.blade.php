@@ -135,9 +135,9 @@ main {
                             <a href="{{ url('/dashboard') }}" class="btn btn-light">Dashboard</a>
                         @else
                             <a href="{{ route('login') }}" class="btn btn-outline-light">Log in</a>
-                             <!-- @if (Route::has('register'))
+                             @if (Route::has('register'))
                                 <a href="{{ route('register') }}" class="btn btn-light">Register</a>
-                            @endif  -->
+                            @endif 
 
                              
                         @endauth
