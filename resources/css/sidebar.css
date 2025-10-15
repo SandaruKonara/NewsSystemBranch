@@ -1,0 +1,100 @@
+
+        :root {
+            --header-height: 0rem;
+            --nav-width: 250px; /* Set fixed width for sidebar */
+            --first-color: #1e3a8a; /* Navy blue color */
+            --first-color-light: #AFA5D9;
+            --white-color: #F7F6FB;
+            --body-font: 'Nunito', sans-serif;
+            --normal-font-size: 1rem;
+            --z-fixed: 100;
+        }
+
+        *, ::before, ::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            position: relative;
+            margin: var(--header-height) 0 0 0;
+            padding: 0 1rem;
+            font-family: var(--body-font);
+            font-size: var(--normal-font-size);
+            transition: .5s;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* Sidebar */
+        .l-navbar {
+            position: fixed; 
+            top: 0;
+            left: 0; /* Fixed to the left */
+            width: var(--nav-width); /* Fixed sidebar width */
+            height: 100vh;
+            background-color: var(--first-color); /* Navy blue color */
+            padding: 1rem;
+            z-index: var(--z-fixed);
+            overflow-y: auto; /* Scrollable sidebar if content overflows */
+        }
+
+        .nav {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .nav_logo, .nav_link {
+            display: grid;
+            grid-template-columns: max-content max-content;
+            align-items: center;
+            column-gap: 1rem;
+            padding: .5rem 0 .5rem 1.5rem;
+        }
+
+        .nav_logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0; /* Add spacing around the logo */
+        }
+
+        .nav_logo-img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .nav_link {
+            position: relative;
+            color: var(--first-color-light);
+            margin-bottom: 1.5rem;
+            transition: .3s;
+            font-size: 0.9rem;
+        }
+
+        .nav_link:hover {
+            color: var(--white-color);
+        }
+
+        .nav_icon {
+            font-size: 1.25rem;
+        }
+       /* Responsive Design */
+       @media screen and (min-width: 768px) {
+            body {
+                margin: calc(var(--header-height) + 1rem) 0 0 0;
+                padding-left: calc(var(--nav-width) + 2rem);
+            }
+
+            .l-navbar {
+                left: 0;
+                padding: 1rem 1rem 0 0;
+            }
+
+           
+        }
