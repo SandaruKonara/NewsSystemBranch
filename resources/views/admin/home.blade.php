@@ -70,8 +70,34 @@
                 color: #cbd5e1;
             }
 
+            /* Submenu transitions and animations */
+            .sidebar .collapse {
+                transition: all 0.4s ease;
+                max-height: 0;
+                overflow: hidden;
+                opacity: 0;
+            }
+
+            .sidebar .collapse.show {
+                max-height: 1000px;
+                opacity: 1;
+                display: block;
+            }
+
             .sidebar .collapse a {
                 padding-left: 2.5rem;
+                transition: all 0.3s ease;
+                opacity: 0.95;
+            }
+
+            .sidebar .collapse a:hover {
+                opacity: 1;
+                background-color: #2c4891;
+            }
+
+            /* Nested submenu specific styles */
+            .sidebar .collapse .collapse {
+                padding-left: 1rem;
             }
 
             .nav-logo img {
@@ -252,30 +278,78 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
         <script>
 document.addEventListener("DOMContentLoaded", () => {
+    // Initialize all collapse elements with custom options
+    const collapseElements = document.querySelectorAll('.collapse');
+    collapseElements.forEach(collapse => {
+        new bootstrap.Collapse(collapse, {
+            toggle: false
+        });
+    });
+
+    // Handle click events on nav links with debouncing
     const navLinks = document.querySelectorAll('.nav_link[data-bs-toggle="collapse"]');
+    let isTransitioning = false;
 
     navLinks.forEach(link => {
         link.addEventListener('click', function (e) {
+            e.preventDefault();
+            
+            // Prevent rapid clicking
+            if (isTransitioning) return;
+            isTransitioning = true;
+            
             const targetId = this.getAttribute('href').replace('#', '');
             const targetCollapse = document.getElementById(targetId);
+            
+            // Find the parent collapse or sidebar
+            const parent = this.closest('.collapse') || this.closest('.sidebar');
+            
+            if (parent) {
+                // Close sibling menus at the same level smoothly
+                const siblings = parent.querySelectorAll('.collapse.show');
+                siblings.forEach(sibling => {
+                    if (sibling !== targetCollapse && !sibling.contains(targetCollapse) && !targetCollapse.contains(sibling)) {
+                        const bsCollapse = bootstrap.Collapse.getInstance(sibling);
+                        if (bsCollapse) {
+                            bsCollapse.hide();
+                        }
+                    }
+                });
+            }
 
-            // Close other submenus in the same parent
-            const parent = this.closest('.collapse, .sidebar');
-            const openSubmenus = parent.querySelectorAll('.collapse.show');
+            // Toggle the clicked submenu with animation
+            const bsCollapse = bootstrap.Collapse.getInstance(targetCollapse);
+            if (bsCollapse) {
+                bsCollapse.toggle();
+            }
 
-            openSubmenus.forEach(menu => {
-                if (menu !== targetCollapse) {
-                    const bsCollapse = bootstrap.Collapse.getInstance(menu) || new bootstrap.Collapse(menu, { toggle: false });
-                    bsCollapse.hide();
-                }
-            });
+            // Reset transition lock after animation completes
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 400); // Match this with CSS transition duration
+        });
+    });
 
-            // Toggle this submenu
-            const bsCollapse = bootstrap.Collapse.getInstance(targetCollapse) || new bootstrap.Collapse(targetCollapse, { toggle: false });
-            bsCollapse.toggle();
+    // Keep parent menus open when child is active
+    const activeLinks = document.querySelectorAll('.nav_link.active');
+    activeLinks.forEach(activeLink => {
+        const parents = activeLink.closest('.collapse');
+        if (parents) {
+            const bsCollapse = bootstrap.Collapse.getInstance(parents);
+            if (bsCollapse) {
+                bsCollapse.show();
+            }
+        }
+    });
 
-            // Prevent default scroll behavior of anchor
-            e.preventDefault();
+    // Add transition end listener to handle nested animations
+    document.querySelectorAll('.collapse').forEach(collapse => {
+        collapse.addEventListener('shown.bs.collapse', () => {
+            // Ensure parent heights are updated
+            const parent = collapse.closest('.collapse.show');
+            if (parent) {
+                parent.style.maxHeight = 'none';
+            }
         });
     });
 });
